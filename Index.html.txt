@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tehash Khurram (Ted Knight) — Credentialing Specialist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --forest:   #1a3a2a;
+      --emerald:  #2d6a4f;
+      --jade:     #40916c;
+      --mint:     #74c69d;
+      --teal:     #52b788;
+      --charcoal: #1c1c1e;
+      --ink:      #2c2c2e;
+      --warm-white: #f8f5f0;
+      --off-white:  #f0ede8;
+      --stone:    #e8e4de;
+      --muted:    #8a9088;
+      --white:    #ffffff;
+      --shadow-sm: 0 2px 12px rgba(26,58,42,0.08);
+      --shadow:   0 8px 40px rgba(26,58,42,0.12);
+      --shadow-lg: 0 24px 64px rgba(26,58,42,0.18);
+      --radius:   14px;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Outfit', sans-serif;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body { font-family: var(--font-body); background: var(--warm-white); color: var(--charcoal); line-height: 1.7; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--warm-white); }
+    ::-webkit-scrollbar-thumb { background: var(--jade); border-radius: 3px; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 5%;
+      background: rgba(26,58,42,0.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(116,198,157,0.12);
+    }
+    .nav-logo { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--white); line-height: 1.1; }
+    .nav-logo span { color: var(--mint); }
+    .nav-logo small { display: block; font-family: var(--font-body); font-size: 0.6rem; font-weight: 400; color: rgba(116,198,157,0.55); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 1px; }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; align-items: center; }
+    .nav-links a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.25s; }
+    .nav-links a:hover { color: var(--mint); }
+    .nav-cta { background: var(--teal) !important; color: var(--white) !important; padding: 0.5rem 1.1rem !important; border-radius: 6px !important; font-weight: 600 !important; transition: background 0.25s, transform 0.2s !important; }
+    .nav-cta:hover { background: var(--jade) !important; transform: translateY(-1px); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu { display: none; position: fixed; top: 62px; left: 0; right: 0; background: rgba(26,58,42,0.98); backdrop-filter: blur(16px); z-index: 99; padding: 1.5rem 5% 2rem; flex-direction: column; gap: 0.2rem; border-bottom: 1px solid rgba(116,198,157,0.1); animation: slideDown 0.22s ease; }
+    .mobile-menu.active { display: flex; }
+    @keyframes slideDown { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }
+    .mobile-menu a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.92rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); transition: color 0.2s; }
+    .mobile-menu a:hover { color: var(--mint); }
+    .mobile-menu a:last-child { border: none; }
+
+    /* HERO */
+    .hero { min-height: 100vh; background: var(--forest); display: flex; align-items: center; position: relative; overflow: hidden; padding: 8rem 5% 5rem; }
+    .hero::before { content: ''; position: absolute; top: -20%; right: -10%; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(64,145,108,0.18) 0%, transparent 70%); pointer-events: none; }
+    .hero::after { content: ''; position: absolute; bottom: -15%; left: -5%; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(45,106,79,0.2) 0%, transparent 70%); pointer-events: none; }
+    .hero-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(116,198,157,0.07) 1px, transparent 1px); background-size: 36px 36px; pointer-events: none; }
+    .hero-inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; width: 100%; }
+    .hero-content { animation: fadeUp 0.85s ease both; }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(32px); } to { opacity:1; transform:translateY(0); } }
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mint); margin-bottom: 1.5rem; }
+    .hero-eyebrow::before { content: ''; display: inline-block; width: 28px; height: 1.5px; background: var(--mint); }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(2.8rem, 5.2vw, 5rem); font-weight: 700; color: var(--white); line-height: 1.06; letter-spacing: -0.5px; margin-bottom: 1.5rem; }
+    .hero h1 em { font-style: italic; color: var(--mint); }
+    .hero-desc { font-size: 1rem; color: rgba(255,255,255,0.5); line-height: 1.85; max-width: 460px; margin-bottom: 2.5rem; font-weight: 300; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: var(--teal); color: var(--white); padding: 0.88rem 1.9rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem; text-decoration: none; letter-spacing: 0.04em; transition: background 0.25s, transform 0.2s; box-shadow: 0 4px 20px rgba(82,183,136,0.3); }
+    .btn-primary:hover { background: var(--jade); transform: translateY(-2px); }
+    .btn-ghost { border: 1.5px solid rgba(255,255,255,0.18); color: rgba(255,255,255,0.7); padding: 0.88rem 1.9rem; border-radius: 8px; font-weight: 500; font-size: 0.88rem; text-decoration: none; letter-spacing: 0.04em; transition: border-color 0.25s, color 0.25s, transform 0.2s; }
+    .btn-ghost:hover { border-color: var(--mint); color: var(--mint); transform: translateY(-2px); }
+
+    .hero-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(116,198,157,0.15); border-radius: 20px; padding: 2.5rem; backdrop-filter: blur(8px); animation: fadeUp 0.85s 0.2s ease both; }
+    .hero-card-label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mint); margin-bottom: 1.8rem; display: flex; align-items: center; gap: 8px; }
+    .hero-card-label::after { content: ''; flex: 1; height: 1px; background: rgba(116,198,157,0.2); }
+    .stat-list { display: flex; flex-direction: column; gap: 0; }
+    .stat-row { display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-label-text { font-size: 0.8rem; color: rgba(255,255,255,0.42); font-weight: 400; }
+    .stat-value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--white); letter-spacing: -0.5px; }
+    .stat-value span { color: var(--mint); font-size: 1rem; }
+    .avail-badge { margin-top: 1.8rem; display: flex; align-items: center; gap: 10px; background: rgba(82,183,136,0.1); border: 1px solid rgba(82,183,136,0.22); border-radius: 10px; padding: 0.85rem 1.1rem; }
+    .avail-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); animation: pulse 2s infinite; flex-shrink: 0; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.5;transform:scale(1.5);} }
+    .avail-text { font-size: 0.8rem; color: rgba(255,255,255,0.6); }
+    .avail-text strong { color: var(--mint); font-weight: 600; }
+
+    /* SECTION BASE */
+    section { padding: 6rem 5%; }
+    .section-eyebrow { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--jade); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 10px; }
+    .section-eyebrow::before { content: ''; display: inline-block; width: 18px; height: 2px; background: var(--jade); border-radius: 2px; }
+    .section-title { font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 700; color: var(--forest); line-height: 1.12; margin-bottom: 1rem; letter-spacing: -0.3px; }
+    .section-title em { font-style: italic; color: var(--jade); }
+    .section-sub { font-size: 0.98rem; color: var(--muted); max-width: 520px; line-height: 1.82; font-weight: 300; }
+    .section-header { margin-bottom: 3.5rem; }
+
+    /* ABOUT */
+    #about { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 5fr 6fr; gap: 5rem; align-items: center; }
+    .about-visual { position: relative; }
+    .about-img-frame { width: 100%; aspect-ratio: 3/4; background: linear-gradient(160deg, var(--emerald) 0%, var(--forest) 100%); border-radius: 24px; overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-lg); position: relative; }
+    .avatar-wrap { width: 62%; position: relative; z-index: 1; }
+    .about-badge { position: absolute; bottom: -1.2rem; right: -1.2rem; background: var(--teal); color: var(--white); border-radius: 14px; padding: 1.1rem 1.4rem; box-shadow: var(--shadow); line-height: 1.35; text-align: center; }
+    .about-badge strong { display: block; font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 1; }
+    .about-badge span { font-size: 0.72rem; font-weight: 500; opacity: 0.9; }
+    .about-deco-ring { position: absolute; top: -1.2rem; left: -1.2rem; width: 72px; height: 72px; border: 2.5px solid rgba(64,145,108,0.22); border-radius: 16px; }
+    .about-text p { color: #4a5a50; margin-bottom: 1rem; font-size: 0.98rem; line-height: 1.85; }
+    .cred-list { margin-top: 1.8rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .cred-item { display: flex; align-items: flex-start; gap: 0.8rem; font-size: 0.92rem; color: var(--ink); }
+    .cred-dot { width: 20px; height: 20px; border-radius: 50%; background: rgba(64,145,108,0.1); border: 1.5px solid var(--jade); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+    .cred-dot svg { width: 10px; height: 10px; stroke: var(--jade); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* SPECIALTIES */
+    #specialties { background: var(--warm-white); }
+    .spec-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: 3rem; flex-wrap: wrap; }
+    .providers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 1.2rem; }
+    .provider-card { background: var(--white); border-radius: var(--radius); padding: 1.8rem; border: 1.5px solid rgba(26,58,42,0.07); transition: transform 0.3s var(--ease), box-shadow 0.3s, border-color 0.3s; position: relative; overflow: hidden; }
+    .provider-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--emerald), var(--mint)); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease); }
+    .provider-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: rgba(64,145,108,0.15); }
+    .provider-card:hover::after { transform: scaleX(1); }
+    .p-icon { width: 46px; height: 46px; border-radius: 11px; background: linear-gradient(140deg, var(--forest), var(--emerald)); display: flex; align-items: center; justify-content: center; margin-bottom: 1.1rem; font-size: 1.25rem; }
+    .provider-card h3 { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; color: var(--forest); margin-bottom: 0.45rem; line-height: 1.2; }
+    .provider-card p { font-size: 0.85rem; color: #6a7a70; line-height: 1.7; }
+    .p-tag { display: inline-block; margin-top: 0.9rem; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--jade); background: rgba(64,145,108,0.08); border-radius: 4px; padding: 0.2rem 0.65rem; }
+
+    /* PROCESS */
+    #process { background: var(--forest); }
+    #process .section-eyebrow { color: var(--mint); }
+    #process .section-eyebrow::before { background: var(--mint); }
+    #process .section-sub { color: rgba(255,255,255,0.4); }
+    .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.4rem; margin-top: 3.5rem; }
+    .process-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(116,198,157,0.1); border-radius: var(--radius); padding: 2rem 1.8rem; transition: background 0.3s, border-color 0.3s, transform 0.3s; position: relative; }
+    .process-card:hover { background: rgba(116,198,157,0.06); border-color: rgba(116,198,157,0.25); transform: translateY(-4px); }
+    .process-num { font-family: var(--font-display); font-size: 3.5rem; font-weight: 700; color: rgba(116,198,157,0.1); line-height: 1; margin-bottom: 0.9rem; letter-spacing: -1px; }
+    .process-card h3 { font-size: 0.98rem; font-weight: 600; color: var(--white); margin-bottom: 0.55rem; }
+    .process-card p { font-size: 0.83rem; color: rgba(255,255,255,0.4); line-height: 1.75; }
+    .process-icon { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 1rem; opacity: 0.35; }
+
+    /* GALLERY */
+    #gallery { background: var(--off-white); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 230px 230px; gap: 1rem; }
+    .gallery-card { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--emerald); }
+    .gallery-card--tall { grid-row: span 2; }
+    .gallery-card--wide { grid-column: span 2; }
+    .gallery-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.55s var(--ease); }
+    .gallery-card:hover img { transform: scale(1.07); }
+    .gallery-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,58,42,0.82) 0%, transparent 55%); display: flex; align-items: flex-end; padding: 1.2rem; opacity: 0; transition: opacity 0.3s; }
+    .gallery-card:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay span { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; background: rgba(82,183,136,0.92); color: var(--white); padding: 0.26rem 0.7rem; border-radius: 4px; }
+
+    /* CONTACT */
+    #contact { background: var(--white); }
+    .contact-layout { display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; align-items: start; }
+    .contact-left p { color: #5a6a60; font-size: 0.97rem; line-height: 1.85; margin-bottom: 2rem; }
+    .contact-items { display: flex; flex-direction: column; gap: 0.9rem; }
+    .c-item { display: flex; align-items: center; gap: 1rem; padding: 0.95rem 1.2rem; background: var(--warm-white); border-radius: 10px; border: 1.5px solid var(--stone); transition: border-color 0.25s, box-shadow 0.25s; }
+    .c-item:hover { border-color: var(--jade); box-shadow: var(--shadow-sm); }
+    .c-icon { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(140deg, var(--forest), var(--emerald)); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0; }
+    .c-text strong { display: block; font-size: 0.68rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1px; }
+    .c-text span { font-size: 0.9rem; font-weight: 500; color: var(--forest); }
+    .contact-form-wrap { background: var(--warm-white); border-radius: 20px; padding: 2.5rem; border: 1.5px solid var(--stone); box-shadow: var(--shadow-sm); }
+    .form-heading { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--forest); margin-bottom: 0.3rem; }
+    .form-sub { font-size: 0.83rem; color: var(--muted); margin-bottom: 1.8rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+    .form-group label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+    .form-group input, .form-group select, .form-group textarea { border: 1.5px solid var(--stone); border-radius: 8px; padding: 0.78rem 1rem; font-family: var(--font-body); font-size: 0.9rem; color: var(--charcoal); background: var(--white); outline: none; transition: border-color 0.25s, box-shadow 0.25s; width: 100%; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--jade); box-shadow: 0 0 0 3px rgba(64,145,108,0.1); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit { width: 100%; background: var(--forest); color: var(--white); border: none; padding: 1rem; border-radius: 8px; font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; cursor: pointer; letter-spacing: 0.05em; transition: background 0.25s, transform 0.2s; margin-top: 0.4rem; }
+    .form-submit:hover { background: var(--emerald); transform: translateY(-2px); }
+    .form-success { display: none; text-align: center; padding: 3rem 1rem; }
+    .form-success .s-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .form-success h4 { font-family: var(--font-display); font-size: 1.5rem; color: var(--forest); margin-bottom: 0.5rem; }
+    .form-success p { color: var(--muted); font-size: 0.92rem; }
+
+    /* FOOTER */
+    footer { background: var(--charcoal); color: rgba(255,255,255,0.4); padding: 3.5rem 5% 2.5rem; text-align: center; }
+    .footer-logo { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: var(--white); margin-bottom: 0.2rem; }
+    .footer-logo span { color: var(--mint); }
+    .footer-aka { font-size: 0.75rem; color: rgba(116,198,157,0.45); margin-bottom: 0.5rem; letter-spacing: 0.08em; }
+    .footer-aka span { color: rgba(116,198,157,0.7); }
+    .footer-tagline { font-size: 0.8rem; margin-bottom: 2.5rem; }
+    .footer-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 2rem; list-style: none; margin-bottom: 2.5rem; }
+    .footer-nav a { color: rgba(255,255,255,0.3); text-decoration: none; font-size: 0.73rem; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+    .footer-nav a:hover { color: var(--mint); }
+    .footer-hr { border: none; border-top: 1px solid rgba(255,255,255,0.06); margin-bottom: 1.8rem; }
+    .footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.18); }
+
+    /* SCROLL REVEAL */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; } .d4 { transition-delay: 0.4s; }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-card { max-width: 460px; }
+      .about-grid, .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .about-img-frame { aspect-ratio: 16/9; max-height: 280px; }
+      .about-badge { bottom: -1rem; right: 0.5rem; }
+    }
+    @media (max-width: 700px) {
+      section { padding: 4.5rem 5%; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero h1 { font-size: 2.6rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-card--tall { grid-row: span 1; }
+      .gallery-card { height: 165px; }
+      .gallery-overlay { opacity: 1; }
+      .spec-header { flex-direction: column; align-items: flex-start; }
+      .contact-form-wrap { padding: 1.8rem 1.4rem; }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-card--wide { grid-column: span 1; }
+      .hero-card { padding: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      Tehash <span>Khurram</span>
+      <small>· Ted Knight · Credentialing Specialist</small>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#specialties">Specialties</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="/cdn-cgi/l/email-protection#add9c8c5ccdec5c6c5d8dfdfccc09995edcac0ccc4c183cec2c0" class="nav-cta">✉ Email Me</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" onclick="closeMobile()">About</a>
+    <a href="#specialties" onclick="closeMobile()">Specialties</a>
+    <a href="#process" onclick="closeMobile()">Process</a>
+    <a href="#gallery" onclick="closeMobile()">Gallery</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+    <a href="/cdn-cgi/l/email-protection#512534393022393a39242323303c656911363c30383d7f323e3c" onclick="closeMobile()">✉ Email Me</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-dots"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow">Credentialing Specialist</div>
+        <h1>Your Providers.<br/><em>Credentialed</em><br/>With Precision.</h1>
+        <p class="hero-desc">I'm Tehash Khurram (also known as <strong style="color:rgba(116,198,157,0.9);font-weight:500;">Ted Knight</strong>) — a freelance credentialing specialist with over 5 years of experience helping healthcare organizations navigate provider enrollment, payer contracting, and compliance with precision and speed.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">Work With Me</a>
+          <a href="#specialties" class="btn-ghost">View Specialties</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-label">At a Glance</div>
+        <div class="stat-list">
+          <div class="stat-row">
+            <span class="stat-label-text">Providers Credentialed</span>
+            <span class="stat-value">500<span>+</span></span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label-text">Years of Experience</span>
+            <span class="stat-value">5<span>+</span></span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label-text">Approval Rate</span>
+            <span class="stat-value">98<span>%</span></span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label-text">Payers Worked With</span>
+            <span class="stat-value">50<span>+</span></span>
+          </div>
+        </div>
+        <div class="avail-badge">
+          <span class="avail-dot"></span>
+          <span class="avail-text"><strong>Available</strong> for new client engagements</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-deco-ring"></div>
+        <div class="about-img-frame">
+          <div class="avatar-wrap">
+            <svg viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="40" y="170" width="120" height="120" rx="8" fill="#1a3a2a"/>
+              <rect x="85" y="170" width="30" height="120" fill="#f8f5f0" opacity="0.08"/>
+              <polygon points="100,175 95,212 100,222 105,212" fill="#52b788" opacity="0.9"/>
+              <ellipse cx="100" cy="115" rx="44" ry="50" fill="#d4a97a"/>
+              <ellipse cx="100" cy="72" rx="44" ry="20" fill="#3d2b1a"/>
+              <rect x="56" y="72" width="88" height="14" fill="#3d2b1a"/>
+              <ellipse cx="86" cy="110" rx="5" ry="5.5" fill="#1a3a2a"/>
+              <ellipse cx="114" cy="110" rx="5" ry="5.5" fill="#1a3a2a"/>
+              <ellipse cx="87.5" cy="108.5" rx="1.5" ry="1.5" fill="white"/>
+              <ellipse cx="115.5" cy="108.5" rx="1.5" ry="1.5" fill="white"/>
+              <path d="M100 115 Q96 122 100 124 Q104 122 100 115" fill="#bf8e60"/>
+              <path d="M90 132 Q100 140 110 132" stroke="#8a5c30" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <ellipse cx="56" cy="115" rx="7" ry="9" fill="#d4a97a"/>
+              <ellipse cx="144" cy="115" rx="7" ry="9" fill="#d4a97a"/>
+              <polygon points="75,170 100,185 100,175" fill="#f8f5f0" opacity="0.9"/>
+              <polygon points="125,170 100,185 100,175" fill="#e8e4de" opacity="0.9"/>
+              <rect x="120" y="195" width="26" height="18" rx="3" fill="#52b788" opacity="0.85"/>
+              <rect x="123" y="198" width="20" height="2.5" rx="1" fill="#1a3a2a" opacity="0.7"/>
+              <rect x="123" y="203" width="14" height="2" rx="1" fill="#1a3a2a" opacity="0.5"/>
+              <rect x="123" y="207" width="17" height="2" rx="1" fill="#1a3a2a" opacity="0.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="about-badge">
+          <strong>5+</strong>
+          <span>Years in<br/>Credentialing</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="section-eyebrow reveal">About Me</div>
+        <h2 class="section-title reveal d1">The Specialist Behind<br/>the <em>Credentials</em></h2>
+        <p class="reveal d2">I'm Tehash Khurram, also known professionally as <strong>Ted Knight</strong> — a dedicated freelance credentialing specialist based in the United States. I've spent over 5 years working with healthcare organizations of all sizes — from solo practitioners to multi-site group practices and large hospital networks.</p>
+        <p class="reveal d2">My focus is making the credentialing and enrollment process seamless, accurate, and stress-free. I understand the payer landscapes, the documentation requirements, and the timelines that make or break a practice's revenue cycle.</p>
+        <div class="cred-list reveal d3">
+          <div class="cred-item"><div class="cred-dot"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Certified Provider Credentialing Specialist (CPCS)</div>
+          <div class="cred-item"><div class="cred-dot"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>CAQH ProView expert &amp; primary source verification</div>
+          <div class="cred-item"><div class="cred-dot"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Medicare, Medicaid &amp; commercial payer enrollment</div>
+          <div class="cred-item"><div class="cred-dot"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>NCQA &amp; TJC credentialing standards compliance</div>
+          <div class="cred-item"><div class="cred-dot"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Rapid turnaround with ongoing status tracking</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIALTIES -->
+  <section id="specialties">
+    <div class="spec-header">
+      <div>
+        <div class="section-eyebrow reveal">Provider Types &amp; Specialties</div>
+        <h2 class="section-title reveal d1">Credentialing Across<br/><em>Every Specialty</em></h2>
+      </div>
+      <p class="section-sub reveal d2">Hands-on experience credentialing providers across a wide range of clinical disciplines and facility types.</p>
+    </div>
+    <div class="providers-grid">
+      <div class="provider-card reveal"><div class="p-icon">🏥</div><h3>Medical Doctors</h3><p>Family medicine, internal medicine, and general practitioners — full panel enrollment with all major commercial and government payers.</p><span class="p-tag">MD / DO / NP / PA</span></div>
+      <div class="provider-card reveal d1"><div class="p-icon">🧠</div><h3>Mental Health Providers</h3><p>Psychiatrists, psychologists, LCSWs, LPCs, and MFTs — navigating the unique credentialing landscape for mental and behavioral health providers.</p><span class="p-tag">Psychiatry / Psychology / Counseling</span></div>
+      <div class="provider-card reveal d2"><div class="p-icon">🧘</div><h3>Therapists</h3><p>Physical, occupational, speech-language, and behavioral therapists credentialed across inpatient, outpatient, and home-based settings.</p><span class="p-tag">PT / OT / SLP / ABA</span></div>
+      <div class="provider-card reveal"><div class="p-icon">🦴</div><h3>Chiropractors</h3><p>Chiropractic physicians credentialed with Medicare, Medicaid, and commercial payers — including multi-location practice enrollment.</p><span class="p-tag">DC / Chiropractic Clinics</span></div>
+      <div class="provider-card reveal d1"><div class="p-icon">🩻</div><h3>Ambulatory Surgery Centers</h3><p>Full ASC facility credentialing, accreditation support, and surgical provider privileging for Medicare-certified surgery centers.</p><span class="p-tag">ASC / Outpatient Surgery</span></div>
+      <div class="provider-card reveal d2"><div class="p-icon">🩼</div><h3>DME Providers</h3><p>Durable Medical Equipment suppliers enrolled with Medicare, Medicaid, and commercial plans — including DMEPOS accreditation.</p><span class="p-tag">DMEPOS / Orthotics / Prosthetics</span></div>
+      <div class="provider-card reveal"><div class="p-icon">🔬</div><h3>Labs &amp; Diagnostics</h3><p>Clinical laboratory enrollment with CLIA coordination, Medicare Part B billing setup, and payer contracting for reference labs.</p><span class="p-tag">Clinical Lab / Radiology / Pathology</span></div>
+      <div class="provider-card reveal d1"><div class="p-icon">🏠</div><h3>Home Health Agencies</h3><p>Medicare and Medicaid enrollment for home health agencies, including CMS survey coordination and accreditation readiness.</p><span class="p-tag">HHA / Private Duty / Skilled Nursing</span></div>
+      <div class="provider-card reveal d2"><div class="p-icon">🕊️</div><h3>Hospice Providers</h3><p>Hospice agency enrollment with Medicare and Medicaid, including CoP compliance, IDG credentialing, and roster management.</p><span class="p-tag">Hospice / Palliative Care</span></div>
+      <div class="provider-card reveal"><div class="p-icon">🚑</div><h3>Urgent Care Centers</h3><p>Facility and provider-level credentialing for urgent care clinics — rapid enrollment with commercial payers and Medicaid.</p><span class="p-tag">Urgent Care / Walk-In Clinics</span></div>
+      <div class="provider-card reveal d1"><div class="p-icon">🏢</div><h3>Group Practices &amp; Clinics</h3><p>End-to-end credentialing for multi-provider group practices, including organizational NPI enrollment and payer negotiations.</p><span class="p-tag">Groups / MSOs / Health Systems</span></div>
+      <div class="provider-card reveal d2"><div class="p-icon">🌐</div><h3>Telehealth Providers</h3><p>Interstate compact licensing and multi-state payer credentialing for telehealth and virtual care platforms.</p><span class="p-tag">Multi-State / Virtual Care</span></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="section-header">
+      <div class="section-eyebrow">How I Work</div>
+      <h2 class="section-title" style="color:var(--white)">A Streamlined Process<br/><em style="color:var(--mint)">You Can Rely On</em></h2>
+      <p class="section-sub">From the first call to final approval — every detail handled so your team can focus on patient care.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-card reveal"><div class="process-icon">🔍</div><div class="process-num">01</div><h3>Discovery &amp; Assessment</h3><p>We discuss your practice's goals, current credentialing status, payer mix, and timelines to build a clear roadmap.</p></div>
+      <div class="process-card reveal d1"><div class="process-icon">📋</div><div class="process-num">02</div><h3>Document Collection</h3><p>I gather all required documentation — licenses, DEA, malpractice, education verification, and PSV components via a secure portal.</p></div>
+      <div class="process-card reveal d2"><div class="process-icon">📤</div><div class="process-num">03</div><h3>Application Submission</h3><p>Applications submitted to payers, hospitals, and credentialing bodies with meticulous accuracy to avoid delays and rejections.</p></div>
+      <div class="process-card reveal d3"><div class="process-icon">📡</div><div class="process-num">04</div><h3>Tracking &amp; Follow-Up</h3><p>I actively monitor every application, respond to payer inquiries, and provide regular status updates so you're never left guessing.</p></div>
+      <div class="process-card reveal"><div class="process-icon">✅</div><div class="process-num">05</div><h3>Approval &amp; Go-Live</h3><p>On approval, I coordinate with your billing team to activate provider numbers and ensure a seamless transition to claims-ready status.</p></div>
+      <div class="process-card reveal d1"><div class="process-icon">🔄</div><div class="process-num">06</div><h3>Ongoing Maintenance</h3><p>Re-credentialing cycles, CAQH updates, and contract maintenance to keep every provider current and compliant.</p></div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="section-header">
+      <div class="section-eyebrow reveal">In Practice</div>
+      <h2 class="section-title reveal d1">Credentialing <em>In Action</em></h2>
+      <p class="section-sub reveal d2">A look at the work behind the credentials — from document verification to payer enrollment and compliance management.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-card gallery-card--tall reveal"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80" alt="Medical professional reviewing documents" loading="lazy"/><div class="gallery-overlay"><span>Document Verification</span></div></div>
+      <div class="gallery-card reveal d1"><img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=800&q=80" alt="Healthcare credentialing paperwork" loading="lazy"/><div class="gallery-overlay"><span>Provider Applications</span></div></div>
+      <div class="gallery-card reveal d2"><img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&q=80" alt="Professional reviewing compliance documents" loading="lazy"/><div class="gallery-overlay"><span>Compliance Review</span></div></div>
+      <div class="gallery-card gallery-card--wide reveal d1"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=80" alt="Healthcare administration team" loading="lazy"/><div class="gallery-overlay"><span>Payer Enrollment</span></div></div>
+      <div class="gallery-card reveal d2"><img src="https://images.unsplash.com/photo-1563213126-a4273aed2016?w=800&q=80" alt="Medical license and certification" loading="lazy"/><div class="gallery-overlay"><span>License Management</span></div></div>
+      <div class="gallery-card reveal d3"><img src="https://images.unsplash.com/photo-1587614382346-4ec70e388b28?w=800&q=80" alt="Healthcare professional at desk" loading="lazy"/><div class="gallery-overlay"><span>Primary Source Verification</span></div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-layout">
+      <div class="contact-left">
+        <div class="section-eyebrow reveal">Contact</div>
+        <h2 class="section-title reveal d1">Let's Work<br/><em>Together</em></h2>
+        <p class="reveal d2">Ready to simplify your credentialing process? Send a message and I'll be in touch within one business day to discuss your needs.</p>
+        <div class="contact-items reveal d3">
+          <div class="c-item"><div class="c-icon">📧</div><div class="c-text"><strong>Primary Email</strong><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="fb8f9e939a889390938e89899a96cfc3bb9c969a9297d5989496">[email&#160;protected]</a></span></div></div>
+          <div class="c-item"><div class="c-icon">📧</div><div class="c-text"><strong>Secondary Email</strong><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8df9e8e9e3e4f9e8bcbdbacdeae0ece4e1a3eee2e0">[email&#160;protected]</a></span></div></div>
+          <div class="c-item"><div class="c-icon">🕐</div><div class="c-text"><strong>Response Time</strong><span>Within 1 Business Day</span></div></div>
+          <div class="c-item"><div class="c-icon">📍</div><div class="c-text"><strong>Location</strong><span>United States — Serving Clients Nationwide</span></div></div>
+        </div>
+      </div>
+      <div class="contact-form-wrap reveal d1">
+        <div id="contactFormWrap">
+          <h3 class="form-heading">Send Me a Message</h3>
+          <p class="form-sub">No commitment — just a conversation.</p>
+          <div class="form-row">
+            <div class="form-group"><label for="fname">First Name</label><input type="text" id="fname" placeholder="Jane"/></div>
+            <div class="form-group"><label for="lname">Last Name</label><input type="text" id="lname" placeholder="Smith"/></div>
+          </div>
+          <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" placeholder="jane@yourpractice.com"/></div>
+          <div class="form-group"><label for="org">Organization / Practice Name</label><input type="text" id="org" placeholder="Sunshine Medical Group"/></div>
+          <div class="form-group">
+            <label for="service">Service Needed</label>
+            <select id="service">
+              <option value="">Select a service...</option>
+              <option>Initial Provider Credentialing</option>
+              <option>Medicare / Medicaid Enrollment</option>
+              <option>Hospital Privileging</option>
+              <option>CAQH Profile Setup &amp; Maintenance</option>
+              <option>Re-Credentialing</option>
+              <option>Group Practice Enrollment</option>
+              <option>Telehealth / Multi-State Credentialing</option>
+              <option>DME / Lab / Home Health Enrollment</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="message">Tell Me More</label><textarea id="message" placeholder="How many providers? Any specific payers or deadlines I should know about?"></textarea></div>
+          <button class="form-submit" onclick="submitForm()">Send Message →</button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="s-icon">✅</div>
+          <h4>Message Received!</h4>
+          <p>Thanks for reaching out. Tehash will respond within one business day to discuss your credentialing needs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Tehash <span>Khurram</span></div>
+    <div class="footer-aka">also known as <span>Ted Knight</span></div>
+    <p class="footer-tagline">Freelance Credentialing Specialist · Based in the United States</p>
+    <ul class="footer-nav">
+      <li><a href="#about">About</a></li>
+      <li><a href="#specialties">Specialties</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <hr class="footer-hr"/>
+    <p class="footer-copy">© 2025 Tehash Khurram Credentialing. All rights reserved.</p>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => { hamburger.classList.toggle('open'); mobileMenu.classList.toggle('active'); });
+    function closeMobile() { hamburger.classList.remove('open'); mobileMenu.classList.remove('active'); }
+
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => io.ob
